@@ -180,7 +180,7 @@ export function QuickStartDemo() {
                 id="company-name"
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                placeholder="e.g. Acme Inc."
+                placeholder="e.g. Innovatech Inc."
                 className="mt-2"
               />
             </div>

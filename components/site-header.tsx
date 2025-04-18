@@ -16,12 +16,12 @@ export function SiteHeader() {
       <div className="py-4 bg-gradient-to-b from-slate-50 to-white overflow-hidden relative flex items-center" style={{justifyContent: 'space-evenly'}}>
         <div className="flex items-center gap-2">
           <div className="relative">
-            <div className="absolute -inset-1 rounded-full bg-gradient-to-r" />
-            <div className="relative rounded-full bg-white p-1">
+            <div className="absolute -inset-1 rounded-full" />
+            <div className="relative rounded-full p-1">
               <Star className="h-6 w-6 text-yellow-500" />
             </div>
           </div>
-          <span className="text-xl font-bold">TestiMagic</span>
+          <span className="text-xl font-bold"><a href="/">TestiMagic</a></span>
         </div>
         <nav className="hidden md:flex items-center gap-6">
           <Link href="#features" className="text-sm font-medium hover:text-primary transition-colors">

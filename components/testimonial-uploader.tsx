@@ -102,7 +102,7 @@ export default function TestimonialUploader() {
                     id={`company-${index}`}
                     value={companyNames[index]}
                     onChange={(e) => handleCompanyNameChange(index, e.target.value)}
-                    placeholder="e.g. Acme Inc."
+                    placeholder="e.g. Innovatech Inc."
                   />
                 </div>
               </div>

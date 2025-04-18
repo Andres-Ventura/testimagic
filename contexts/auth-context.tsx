@@ -45,7 +45,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const initAuth = async () => {
       try {
         // Fix the import path - use relative path instead of alias
-        const { auth } = await import("../lib/firebase")
+        const { auth } = await import("../lib/firebase.client")
         const { onAuthStateChanged } = await import("firebase/auth")
 
         return onAuthStateChanged(auth, (user) => {
@@ -73,7 +73,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       setLoading(true)
       // Fix the import path - use relative path instead of alias
-      const { auth } = await import("../lib/firebase")
+      const { auth } = await import("../lib/firebase.client")
       const { GoogleAuthProvider, signInWithPopup } = await import("firebase/auth")
 
       const provider = new GoogleAuthProvider()
@@ -93,7 +93,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     try {
       // Fix the import path - use relative path instead of alias
-      const { auth } = await import("../lib/firebase")
+      const { auth } = await import("../lib/firebase.client")
       const { signOut: firebaseSignOut } = await import("firebase/auth")
 
       await firebaseSignOut(auth)

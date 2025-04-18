@@ -6,6 +6,7 @@ import AnimatedFeatureCard from "@/components/animated-feature-card"
 import { QuickStartDemo } from "@/components/quick-start-demo"
 import { MagicWand } from "@/components/magic-wand"
 import { SiteHeader } from "@/components/site-header"
+import { ExamplesCarousel } from "@/components/examples-carousel"
 
 export default function Home() {
   return (
@@ -42,22 +43,22 @@ export default function Home() {
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </Button>
-                  <Button variant="outline" size="lg" className="transition-all hover:scale-105">
-                    See examples
+                  <Button variant="outline" size="lg" className="transition-all hover:scale-105" asChild>
+                    <Link href="#examples">See examples</Link>
                   </Button>
                 </div>
                 <div className="flex items-center gap-2 mt-4">
                   <div className="flex -space-x-2">
                     {[1, 2, 3, 4].map((i) => (
-                      <div
+                      <img
                         key={i}
-                        className="h-8 w-8 rounded-full bg-gray-200 border-2 border-white flex items-center justify-center text-xs font-medium"
-                      >
-                        {i}
-                      </div>
+                        src={`https://avatar.iran.liara.run/public/${i}`}
+                        alt={`Avatar ${i}`}
+                        className="h-8 w-8 rounded-full border-2 border-white object-cover"
+                      />
                     ))}
                   </div>
-                  <p className="text-sm text-muted-foreground">Trusted by 1,000+ marketing teams</p>
+                  <p className="text-sm text-muted-foreground">Trusted by 100+ marketing teams</p>
                 </div>
               </div>
               <div className="rounded-lg border bg-background p-6 shadow-sm animate-fade-in-right relative overflow-hidden">
@@ -66,6 +67,19 @@ export default function Home() {
                 <TestimonialToFormatDemo />
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* New Examples Section */}
+        <section id="examples" className="py-16 md:py-24 bg-white flex flex-col items-center justify-center">
+           <div className="container px-4 md:px-6 mx-auto">
+            <div className="flex flex-col items-center justify-center gap-4 text-center mb-12 animate-fade-in-up">
+              <h2 className="text-3xl font-bold tracking-tighter md:text-4xl">See Examples In Action</h2>
+              <p className="max-w-[700px] text-muted-foreground md:text-xl">
+                Watch how real testimonials transform into ready-to-use marketing assets.
+              </p>
+            </div>
+             <ExamplesCarousel />
           </div>
         </section>
 
@@ -203,7 +217,7 @@ export default function Home() {
                 },
                 {
                   name: "Enterprise",
-                  price: "$199",
+                  price: "Contact Us",
                   description: "For large marketing departments",
                   features: [
                     "Unlimited transformations",
@@ -227,7 +241,7 @@ export default function Home() {
                   <h3 className="text-xl font-bold">{plan.name}</h3>
                   <div className="mt-4 flex items-baseline">
                     <span className="text-3xl font-bold">{plan.price}</span>
-                    <span className="ml-1 text-muted-foreground">/month</span>
+                    <span className="ml-1 text-muted-foreground">{plan.name == 'Enterprise' ? '' : '/month'}</span>
                   </div>
                   <p className="mt-2 text-sm text-muted-foreground">{plan.description}</p>
                   <ul className="mt-4 space-y-2 text-sm">
@@ -250,7 +264,7 @@ export default function Home() {
                     className="mt-6 transition-all hover:scale-105"
                     variant={plan.popular ? "default" : "outline"}
                   >
-                    Get started
+                    {plan.name === "Enterprise" ? "Contact" : "Start your 7-day free trial"}
                   </Button>
                 </div>
               ))}
@@ -282,7 +296,7 @@ export default function Home() {
                   size="lg"
                   className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 transition-all hover:scale-105"
                 >
-                  Schedule a demo
+                  <a href="https://calendly.com/andres-venturase/schedule-a-demo-testimagic" target="_blank">Schedule a demo</a>
                 </Button>
               </div>
             </div>
@@ -297,16 +311,13 @@ export default function Home() {
             <Star className="h-5 w-5 text-yellow-500" />
             <span className="text-lg font-bold">TestiMagic</span>
           </div>
-          <p className="text-sm text-muted-foreground">© 2025 TestiMagic. All rights reserved.</p>
+          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} TestiMagic. All rights reserved.</p>
           <div className="flex gap-4">
-            <Link href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="/privacy-policy" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Privacy
             </Link>
-            <Link href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="/terms-of-service" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Terms
-            </Link>
-            <Link href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Contact
             </Link>
           </div>
         </div>

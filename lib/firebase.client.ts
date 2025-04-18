@@ -1,7 +1,7 @@
 "use client"
 
 import { FirebaseApp, initializeApp } from "firebase/app"
-import { getAuth } from "firebase/auth"
+import { Auth, getAuth } from "firebase/auth"
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -16,7 +16,7 @@ const firebaseConfig = {
 
 // Initialize Firebase only in the browser
 let app: FirebaseApp | undefined
-let auth
+let auth : Auth
 let analytics
 
 if (typeof window !== "undefined") {

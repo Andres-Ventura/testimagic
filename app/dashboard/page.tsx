@@ -79,13 +79,13 @@ export default function DashboardPage() {
                 {[
                   {
                     customer: "Sarah Johnson",
-                    company: "XYZ Corp",
+                    company: "Swiss Corp",
                     date: "2 days ago",
                     formats: ["social", "case"],
                   },
                   {
                     customer: "Michael Chen",
-                    company: "Acme Solutions",
+                    company: "Innovatech Solutions",
                     date: "3 days ago",
                     formats: ["social", "deck", "case"],
                   },

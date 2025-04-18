@@ -1,24 +1,31 @@
-export const MagicWand = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="animate-pulse"
-  >
-    <path d="M15 4V2" />
-    <path d="M15 16v-2" />
-    <path d="M8 9h2" />
-    <path d="M20 9h2" />
-    <path d="M17.8 11.8L19 13" />
-    <path d="M15 9h0" />
-    <path d="M17.8 6.2L19 5" />
-    <path d="M3 21l9-9" />
-    <path d="M12.2 6.2L11 5" />
-  </svg>
-)
+import React from 'react';
+
+export const MagicWand = (props: React.SVGProps<SVGSVGElement>) => {
+  const combinedClassName = `animate-pulse ${props.className || ''}`.trim();
+
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+      className={combinedClassName}
+    >
+      <path d="M15 4V2" />
+      <path d="M15 16v-2" />
+      <path d="M8 9h2" />
+      <path d="M20 9h2" />
+      <path d="M17.8 11.8L19 13" />
+      <path d="M15 9h0" />
+      <path d="M17.8 6.2L19 5" />
+      <path d="M3 21l9-9" />
+      <path d="M12.2 6.2L11 5" />
+    </svg>
+  );
+};
