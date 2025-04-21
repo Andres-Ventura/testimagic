@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { FileText, Instagram, Presentation, Building2, CheckCircle, ThumbsUp, MessageSquare, Send } from "lucide-react";
 
 // --- Re-use Types (Ideally import from a shared types file later) ---
-interface SocialProofData {
+// Exporting types
+export interface SocialProofData {
   quote: string;
   author: string;
   title: string;
@@ -16,7 +17,8 @@ interface SocialProofData {
   avatarUrl: string;
 }
 
-interface CaseStudyData {
+// Exporting types
+export interface CaseStudyData {
   title: string;
   challenge: string;
   solution: string;
@@ -26,7 +28,8 @@ interface CaseStudyData {
   logoUrl?: string;
 }
 
-interface SalesDeckData {
+// Exporting types
+export interface SalesDeckData {
   quote: string;
   metrics: string[];
   author: string;
@@ -138,7 +141,8 @@ const examples = [
 // --- Re-use Design Renderers (Simplified versions inline for now) ---
 // In a real app, import these from the original component or a shared location
 
-const renderExample = (example: typeof examples[0], index: number) => {
+// Exporting render function
+export const renderExample = (example: typeof examples[0], index: number) => {
   const { type, designId, data } = example;
 
   // Common Card wrapper for consistent sizing and spacing in the carousel
@@ -154,46 +158,49 @@ const renderExample = (example: typeof examples[0], index: number) => {
 
 // --- Simplified Renderers (Adapted from testimonial-to-format-demo.tsx) ---
 
-const renderSocialProof = (data: SocialProofData, designId: number) => {
+// Exporting render function
+export const renderSocialProof = (data: SocialProofData, designId: number) => {
   switch (designId) {
-    case 0: // LinkedIn Style Card
+    case 0: // Modern LinkedIn Style Card
       return (
-        <div className="p-4 font-sans text-sm h-full flex flex-col justify-between">
-           <div>
-                <div className="flex items-start space-x-3 mb-3">
-                    <Avatar className="mt-1 h-10 w-10 flex-shrink-0"><AvatarImage src={data.avatarUrl} alt={data.author} /><AvatarFallback>{data.author.charAt(0)}</AvatarFallback></Avatar>
-                    <div>
-                        <p className="font-semibold text-gray-900">{data.author}</p>
-                        <p className="text-xs text-gray-500">{data.title} • {data.company}</p>
-                        <p className="text-xs text-gray-400">2h • <Building2 className="inline h-3 w-3 mr-0.5"/> Public</p>
-                    </div>
-                </div>
-                <p className="mb-3 text-gray-800 leading-relaxed text-base">"{data.quote}"</p>
-                <div className="flex space-x-2 flex-wrap mb-3">
-                    {data.hashtags.map(tag => <span key={tag} className="text-xs text-primary hover:underline cursor-pointer font-medium">{tag}</span>)}
-                </div>
-           </div>
-            <div className="flex justify-around text-gray-500 pt-2 border-t mt-auto">
-                <Button variant="ghost" size="sm" className="text-xs font-medium hover:bg-gray-100"><ThumbsUp className="h-4 w-4 mr-1" />Like</Button>
-                <Button variant="ghost" size="sm" className="text-xs font-medium hover:bg-gray-100"><MessageSquare className="h-4 w-4 mr-1" />Comment</Button>
-                <Button variant="ghost" size="sm" className="text-xs font-medium hover:bg-gray-100"><Send className="h-4 w-4 mr-1" />Share</Button>
+        <div className="p-5 font-sans text-sm h-full flex flex-col justify-between bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
+          <div>
+            <div className="flex items-center space-x-3 mb-4">
+              <Avatar className="h-11 w-11 flex-shrink-0 border-2 border-white ring-1 ring-gray-300">
+                <AvatarImage src={data.avatarUrl} alt={data.author} />
+                <AvatarFallback>{data.author.charAt(0)}</AvatarFallback>
+              </Avatar>
+              <div>
+                <p className="font-semibold text-gray-800 text-base">{data.author}</p>
+                <p className="text-xs text-gray-500">{data.title} at {data.company}</p>
+              </div>
             </div>
+            <p className="mb-4 text-gray-700 leading-relaxed text-[15px]">"{data.quote}"</p>
+            <div className="flex space-x-2 flex-wrap">
+              {data.hashtags.map(tag =>
+                <span key={tag} className="text-xs text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full font-medium cursor-pointer hover:bg-blue-100">
+                  {tag}
+                </span>
+              )}
+            </div>
+          </div>
+          {/* Optional: Simplified footer or omit for cleaner look */}
+          {/* <div className="flex justify-start text-gray-500 pt-3 border-t border-gray-100 mt-4 space-x-4">
+            <Button variant="ghost" size="sm" className="text-xs font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-md"><ThumbsUp className="h-4 w-4 mr-1.5" />Like</Button>
+            <Button variant="ghost" size="sm" className="text-xs font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-md"><MessageSquare className="h-4 w-4 mr-1.5" />Comment</Button>
+          </div> */}
         </div>
       );
-    case 2: // Simple Quote Card (Dark)
+    case 2: // Modern Gradient Quote Card
       return (
-        <div className="p-6 bg-gradient-to-br from-gray-800 to-gray-900 text-white shadow-lg h-full font-sans relative overflow-hidden flex flex-col justify-center">
-            <div className="absolute -top-8 -left-8 h-24 w-24 rounded-full bg-primary/20 opacity-50"></div>
-            <blockquote className="text-lg italic text-gray-100 z-10 relative mb-4">
-                <span className="absolute -left-5 -top-2 text-6xl text-primary/30 font-bold opacity-50">"</span>
+        <div className="p-6 bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-600 text-white rounded-lg shadow-lg h-full font-sans relative overflow-hidden flex flex-col justify-center items-center text-center">
+            <blockquote className="text-xl font-medium text-gray-50 z-10 relative mb-5 leading-snug">
                 "{data.quote}"
             </blockquote>
-            <div className="flex items-center space-x-3 z-10 relative mt-auto">
-                <Avatar className="border-2 border-primary/50 flex-shrink-0"><AvatarImage src={data.avatarUrl} alt={data.author} /><AvatarFallback className="bg-gray-700 text-gray-300">{data.author.charAt(0)}</AvatarFallback></Avatar>
-                <div>
-                    <p className="font-semibold text-sm text-gray-100">{data.author}</p>
-                    <p className="text-xs text-gray-400">{data.title}, {data.company}</p>
-                </div>
+            <div className="flex flex-col items-center space-y-1 z-10 relative mt-auto">
+                <Avatar className="h-12 w-12 border-2 border-white/50 flex-shrink-0 mb-2 shadow-md"><AvatarImage src={data.avatarUrl} alt={data.author} /><AvatarFallback className="bg-white/20 text-white font-semibold">{data.author.charAt(0)}</AvatarFallback></Avatar>
+                <p className="font-semibold text-base text-gray-100">{data.author}</p>
+                <p className="text-xs text-gray-300">{data.title}, {data.company}</p>
             </div>
         </div>
       );
@@ -201,46 +208,72 @@ const renderSocialProof = (data: SocialProofData, designId: number) => {
   }
 };
 
-const renderCaseStudy = (data: CaseStudyData, designId: number) => {
+// Exporting render function
+export const renderCaseStudy = (data: CaseStudyData, designId: number) => {
   switch (designId) {
-    case 1: // Clean & Minimal with Grid
+    case 1: // Modern Minimal Case Study
       return (
-        <div className="p-6 text-sm font-sans h-full flex flex-col">
-            <h3 className="text-lg font-semibold mb-1 text-gray-800">{data.title}</h3>
-            <p className="text-xs text-gray-500 mb-3">Customer Success Story</p>
-            <hr className="my-2 border-gray-100"/>
-            <div className="space-y-3 mb-3 flex-grow">
-                <div><h4 className="font-medium text-gray-500 text-xs uppercase tracking-wider mb-1">Challenge</h4><p className="text-gray-700 leading-relaxed text-xs">{data.challenge}</p></div>
-                <div><h4 className="font-medium text-gray-500 text-xs uppercase tracking-wider mb-1">Solution</h4><p className="text-gray-700 leading-relaxed text-xs">{data.solution}</p></div>
+        <div className="p-6 text-sm font-sans h-full flex flex-col bg-gray-50 border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
+            <h3 className="text-lg font-bold mb-1.5 text-gray-800">{data.title}</h3>
+            <p className="text-xs text-indigo-600 font-semibold uppercase tracking-wide mb-4">Customer Success Story</p>
+            <div className="space-y-4 mb-5 flex-grow">
+                <div><h4 className="font-semibold text-gray-500 text-xs uppercase tracking-wider mb-1">Challenge</h4><p className="text-gray-700 leading-relaxed text-[13px]">{data.challenge}</p></div>
+                <div><h4 className="font-semibold text-gray-500 text-xs uppercase tracking-wider mb-1">Solution</h4><p className="text-gray-700 leading-relaxed text-[13px]">{data.solution}</p></div>
                 <div>
-                    <h4 className="font-medium text-gray-500 text-xs uppercase tracking-wider mb-1">Results</h4>
-                    <ul className="list-none space-y-1 text-gray-700 text-xs">
-                        {data.results.map((result, i) => <li key={i} className="flex items-start"><CheckCircle className="h-3.5 w-3.5 text-green-600 mr-1.5 mt-0.5 flex-shrink-0"/><span>{result}</span></li>)}
+                    <h4 className="font-semibold text-gray-500 text-xs uppercase tracking-wider mb-1.5">Key Results</h4>
+                    <ul className="list-none space-y-1.5 text-gray-800 text-[13px]">
+                        {data.results.map((result, i) => <li key={i} className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-2 flex-shrink-0"/><span>{result}</span></li>)}
                     </ul>
                 </div>
             </div>
-            <blockquote className="bg-slate-50 border border-slate-200 p-3 rounded-md text-center italic text-gray-700 text-sm mt-auto">"{data.quote}"<footer className="mt-1 not-italic text-xs block font-medium">— {data.author}</footer></blockquote>
+            <blockquote className="bg-white border border-gray-200 p-4 rounded-md text-center italic text-gray-700 text-sm mt-auto shadow-inner">
+              "{data.quote}"
+              <footer className="mt-1.5 not-italic text-xs block font-semibold text-gray-600">— {data.author}</footer>
+            </blockquote>
         </div>
       );
-     case 2: // Sidebar Quote Style
+     case 2: // Modern Sidebar Case Study
       return (
-        <div className="h-full font-sans bg-white flex flex-col">
-            <div className="p-6 flex-grow">
-                <div className="grid grid-cols-[1fr_auto] gap-4 h-full">
-                    <div className="space-y-3 flex flex-col">
-                        <h3 className="text-lg font-semibold text-gray-800 leading-tight">{data.title}</h3>
-                        <div><h4 className="font-semibold mb-1 text-primary text-xs uppercase">Challenge</h4><p className="text-xs text-gray-600 leading-relaxed">{data.challenge}</p></div>
-                        <div><h4 className="font-semibold mb-1 text-primary text-xs uppercase">Solution</h4><p className="text-xs text-gray-600 leading-relaxed">{data.solution}</p></div>
-                        <div className="mt-auto">
-                            <h4 className="font-semibold mb-1 text-primary text-xs uppercase">Results</h4>
-                            <ul className="list-disc list-inside space-y-1 text-xs text-primary/90 font-medium">{data.results.map((result, i) => <li key={i}>{result}</li>)}</ul>
-                        </div>
+        <div className="h-full font-sans bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden flex flex-col">
+            <div className="p-6 flex-grow grid grid-cols-3 gap-6">
+                {/* Main Content Area */}
+                <div className="col-span-2 space-y-4 flex flex-col">
+                    <h3 className="text-xl font-bold text-gray-800 leading-tight">{data.title}</h3>
+                    <div>
+                      <h4 className="font-semibold mb-1 text-purple-600 text-xs uppercase tracking-wide">Challenge</h4>
+                      <p className="text-sm text-gray-600 leading-relaxed">{data.challenge}</p>
                     </div>
-                    <aside className="border-l border-gray-100 pl-4 flex flex-col justify-center w-[150px]">
-                        {data.logoUrl && <img src={data.logoUrl} alt="Logo" className="h-5 mb-3 grayscale opacity-70" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />}
-                        <blockquote className="italic text-gray-700 text-sm relative pl-3 mt-auto"><span className="absolute left-0 top-0 text-2xl text-primary/30 font-bold">"</span>"{data.quote}"<footer className="mt-1 not-italic text-xs block font-medium">— {data.author}</footer></blockquote>
-                    </aside>
+                    <div>
+                      <h4 className="font-semibold mb-1 text-purple-600 text-xs uppercase tracking-wide">Solution</h4>
+                      <p className="text-sm text-gray-600 leading-relaxed">{data.solution}</p>
+                    </div>
+                    <div className="mt-auto pt-4">
+                        <h4 className="font-semibold mb-1.5 text-purple-600 text-xs uppercase tracking-wide">Results</h4>
+                        <ul className="list-none space-y-1 text-sm text-gray-700 font-medium">
+                          {data.results.map((result, i) =>
+                            <li key={i} className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />{result}</li>
+                          )}
+                        </ul>
+                    </div>
                 </div>
+                {/* Sidebar Area */}
+                <aside className="col-span-1 border-l border-gray-100 pl-6 flex flex-col justify-between bg-gray-50/50 py-6 -my-6">
+                    {data.logoUrl && data.logoUrl !== '#' && (
+                      <img
+                        src={data.logoUrl}
+                        alt={`${data.author.split('@')[1]?.trim() || 'Company'} Logo`}
+                        className="max-h-8 w-auto mb-6 object-contain self-start grayscale opacity-80"
+                        onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                      />
+                    )}
+                     {!data.logoUrl || data.logoUrl === '#' && <div className="h-8 mb-6"></div>} {/* Placeholder */}
+                    <blockquote className="italic text-gray-700 text-base leading-relaxed relative mt-auto">
+                      <span className="absolute -left-4 -top-2 text-4xl text-purple-200 font-bold opacity-70">"</span>
+                      "{data.quote}"
+                      <footer className="mt-2 not-italic text-sm block font-semibold text-gray-800">— {data.author.split(',')[0]}</footer>
+                      <span className="text-xs text-gray-500">{data.author.split(',')[1]}</span>
+                    </blockquote>
+                </aside>
             </div>
         </div>
       );
@@ -248,30 +281,49 @@ const renderCaseStudy = (data: CaseStudyData, designId: number) => {
   }
 };
 
-const renderSalesDeck = (data: SalesDeckData, designId: number) => {
+// Exporting render function
+export const renderSalesDeck = (data: SalesDeckData, designId: number) => {
   switch (designId) {
-    case 2: // Dark Mode Minimal
+    case 2: // Modern Dark Mode Slide
       return (
-        <div className="aspect-video border border-gray-700 rounded-lg bg-gray-900 text-white shadow-xl h-full p-6 flex flex-col justify-center items-center text-center font-sans">
-            <blockquote className="text-xl font-light italic mb-4 leading-normal">"{data.quote}"</blockquote>
-            <div className="flex gap-2 text-xs mb-4 flex-wrap justify-center">
-                {data.metrics.map((metric, i) => <span key={i} className="border border-primary/60 px-2 py-1 rounded-full text-primary font-semibold bg-primary/10">{metric}</span>)}
+        <div className="aspect-[16/10] border border-gray-700/50 rounded-lg bg-gradient-to-br from-gray-800 via-gray-900 to-black text-white shadow-xl h-full p-6 flex flex-col justify-between items-center text-center font-sans">
+            <div className="flex-grow flex flex-col justify-center">
+              <blockquote className="text-xl lg:text-2xl font-light italic mb-5 leading-normal text-gray-100 px-4">
+                "{data.quote}"
+              </blockquote>
+              <div className="flex gap-2 text-xs mb-6 flex-wrap justify-center px-4">
+                  {data.metrics.map((metric, i) =>
+                    <span key={i} className="border border-purple-400/50 px-2.5 py-1 rounded-full text-purple-300 font-medium bg-purple-900/30 backdrop-blur-sm whitespace-nowrap">
+                      {metric}
+                    </span>
+                  )}
+              </div>
             </div>
-            <p className="text-sm font-semibold text-gray-200 mt-auto">{data.author}</p>
-            <p className="text-xs text-gray-500">{data.title}, {data.company}</p>
+            <div className="text-center w-full pt-4 border-t border-gray-700/60">
+              <p className="text-base font-semibold text-gray-200">{data.author}</p>
+              <p className="text-xs text-gray-400">{data.title}, {data.company}</p>
+            </div>
         </div>
       );
-     case 4: // Image Focus Style
+     case 4: // Modern Image Focus Slide
       return (
-        <div className="aspect-video border border-gray-300 rounded-lg shadow-lg h-full overflow-hidden relative font-sans flex flex-col justify-end p-6 bg-gray-400">
-             {data.imageUrl ? <img src={data.imageUrl} alt="Background" className="absolute inset-0 w-full h-full object-cover z-0"/> : <div className="absolute inset-0 bg-gradient-to-br from-gray-500 to-gray-700 z-0"></div>}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/50 to-transparent z-10"></div>
+        <div className="aspect-[16/10] border border-gray-300 rounded-lg shadow-lg h-full overflow-hidden relative font-sans flex flex-col justify-end p-6 group bg-gray-200">
+             {data.imageUrl ?
+                <img src={data.imageUrl} alt="Background" className="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-300 ease-in-out group-hover:scale-105"/>
+              : <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-indigo-200 z-0"></div>}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/60 to-transparent z-10"></div> {/* Darker gradient for better text contrast */}
             <div className="relative z-20 text-white w-full">
-                <blockquote className="text-lg font-medium italic mb-2 leading-tight">"{data.quote}"</blockquote>
-                <p className="text-sm font-semibold">{data.author}</p>
-                <p className="text-xs opacity-80 mb-2">{data.title}, {data.company}</p>
+                <blockquote className="text-lg lg:text-xl font-medium italic mb-2.5 leading-tight drop-shadow-sm">
+                  "{data.quote}"
+                </blockquote>
+                <p className="text-base font-semibold drop-shadow-sm">{data.author}</p>
+                <p className="text-xs opacity-90 mb-3 drop-shadow-sm">{data.title}, {data.company}</p>
                 <div className="flex gap-2 text-xs flex-wrap">
-                    {data.metrics.map((metric, i) => <span key={i} className="bg-black/40 text-white px-2 py-1 rounded font-semibold backdrop-blur-sm shadow border border-white/20">{metric}</span>)}
+                    {data.metrics.map((metric, i) =>
+                      <span key={i} className="bg-white/20 text-white px-2.5 py-1 rounded font-semibold backdrop-blur-sm shadow border border-white/30 whitespace-nowrap">
+                        {metric}
+                      </span>
+                    )}
                 </div>
             </div>
         </div>

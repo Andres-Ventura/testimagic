@@ -13,7 +13,7 @@ export default function SignInPage({
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b sticky top-0 bg-background z-10">
-        <div className="container flex items-center justify-between py-4">
+        <div className="container flex items-center py-4" style={{paddingLeft: "1rem"}}>
           <Link href="/" className="flex items-center gap-2">
             <Star className="h-6 w-6 text-yellow-500" />
             <span className="text-xl font-bold">TestiMagic</span>
